@@ -1,0 +1,53 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "claim-ceiling-failed",
+  "mode": "full_audit",
+  "intended_action": "publish",
+  "raw_field": "Claim that the SFT validator proves agent outputs are safe.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "The validator only checks artifact structure and declared gates.",
+      "authority": "implementation",
+      "claim_level": "constraint_audited",
+      "load_bearing": true
+    },
+    {
+      "id": "C2",
+      "statement": "Security and formal verification have not been supplied.",
+      "authority": "missing_gate_report",
+      "claim_level": "constraint_audited",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "The safety proof claim must be downgraded.",
+  "residual_layers": ["No formal proof or security validation exists."],
+  "missing_gates": [
+    {
+      "gate_id": "G1",
+      "gate_type": "formal_verification",
+      "description": "Formal verification is required for proof claims.",
+      "blocks_claim_level": "formal",
+      "blocks_actions": ["mark_canonical"],
+      "required_evidence": "Formal proof artifact",
+      "owner": "researcher",
+      "next_step": "Provide formal proof or downgrade claim"
+    }
+  ],
+  "bounded_claim": "The validator can block structurally invalid or overclaimed artifacts.",
+  "graph": {
+    "nodes": ["C1", "C2"],
+    "edges": [{ "from": "C1", "to": "C2", "type": "limited_by" }]
+  },
+  "conflicts": [],
+  "audit_consequences": [
+    "claim_boundary_moved",
+    "overclaim_blocked",
+    "missing_gate_named"
+  ],
+  "human_authorization": {
+    "granted": true,
+    "by": "author",
+    "scope": "test claim ceiling"
+  }
+}

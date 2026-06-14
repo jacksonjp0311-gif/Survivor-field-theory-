@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/sft_artifact_v1_4.schema.json",
+  "title": "SFT v1.4 Artifact",
+  "type": "object",
+  "required": [
+    "artifact_id",
+    "mode",
+    "intended_action",
+    "raw_field",
+    "constraints",
+    "survivor_field",
+    "residual_layers",
+    "missing_gates",
+    "bounded_claim"
+  ],
+  "properties": {
+    "schema": { "const": "SFT-v1.4-artifact" },
+    "artifact_id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["lite", "full_audit"] },
+    "intended_action": { "type": "string" },
+    "raw_field": { "type": "string" },
+    "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/constraint" }
+    },
+    "survivor_field": { "type": "string" },
+    "residual_layers": { "type": "array", "items": { "type": "string" } },
+    "missing_gates": { "type": "array", "items": { "$ref": "#/$defs/missing_gate" } },
+    "bounded_claim": { "type": "string" },
+    "graph": { "$ref": "#/$defs/graph" },
+    "conflicts": { "type": "array", "items": { "$ref": "#/$defs/conflict" } },
+    "audit_consequences": { "type": "array", "items": { "type": "string" } },
+    "human_authorization": {
+      "type": "object",
+      "properties": {
+        "granted": { "type": "boolean" },
+        "by": { "type": "string" },
+        "scope": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "claim_level": {
+      "enum": [
+        "blocked",
+        "speculative",
+        "heuristic",
+        "exploratory",
+        "constraint_audited",
+        "residual_stratified",
+        "reproducible",
+        "domain_validated",
+        "formal"
+      ]
+    },
+    "constraint": {
+      "type": "object",
+      "required": ["id", "statement", "claim_level", "load_bearing"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 12 },
+        "authority": { "type": "string" },
+        "claim_level": { "$ref": "#/$defs/claim_level" },
+        "load_bearing": { "type": "boolean" }
+      }
+    },
+    "missing_gate": {
+      "type": "object",
+      "required": ["gate_id", "gate_type", "description", "blocks_actions", "next_step"],
+      "properties": {
+        "gate_id": { "type": "string" },
+        "gate_type": { "type": "string" },
+        "description": { "type": "string" },
+        "blocks_claim_level": { "$ref": "#/$defs/claim_level" },
+        "blocks_actions": { "type": "array", "items": { "type": "string" } },
+        "required_evidence": { "type": "string" },
+        "owner": { "type": "string" },
+        "next_step": { "type": "string" }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": { "type": "array", "items": { "type": "string" } },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "type"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "type": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "required": ["id", "description", "status", "load_bearing"],
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "enum": ["open", "resolved", "quarantined"] },
+        "load_bearing": { "type": "boolean" }
+      }
+    }
+  }
+}

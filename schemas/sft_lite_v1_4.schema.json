@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/sft_lite_v1_4.schema.json",
+  "title": "SFT v1.4 Lite Artifact",
+  "allOf": [
+    { "$ref": "sft_artifact_v1_4.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "mode": { "const": "lite" }
+      }
+    }
+  ]
+}

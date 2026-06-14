@@ -1,0 +1,43 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "lite-pass",
+  "mode": "lite",
+  "intended_action": "draft",
+  "raw_field": "Early idea for an SFT validator runtime guard.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "The implementation must remain non-claiming and exploratory.",
+      "authority": "specification",
+      "claim_level": "exploratory",
+      "load_bearing": true
+    },
+    {
+      "id": "C2",
+      "statement": "A missing implementation gate must be named before promotion.",
+      "authority": "specification",
+      "claim_level": "exploratory",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "A minimal validator is a useful next implementation step.",
+  "residual_layers": ["No production hardening or external audit exists yet."],
+  "missing_gates": [
+    {
+      "gate_id": "G1",
+      "gate_type": "test_execution",
+      "description": "Executable tests are needed before durable use.",
+      "blocks_claim_level": "reproducible",
+      "blocks_actions": ["release", "mark_canonical"],
+      "required_evidence": "Passing test suite",
+      "owner": "implementer",
+      "next_step": "Add validator tests"
+    }
+  ],
+  "bounded_claim": "Promising implementation direction for a runtime guard.",
+  "audit_consequences": [
+    "claim_boundary_moved",
+    "missing_gate_named",
+    "next_admissible_action_changed"
+  ]
+}

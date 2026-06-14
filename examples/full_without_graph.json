@@ -1,0 +1,27 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "full-without-graph",
+  "mode": "full_audit",
+  "intended_action": "publish",
+  "raw_field": "Full Audit artifact missing required graph.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "Full Audit cannot seal without a constraint graph.",
+      "authority": "specification",
+      "claim_level": "constraint_audited",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "The artifact must fail graph validation.",
+  "residual_layers": ["Graph is absent."],
+  "missing_gates": [],
+  "bounded_claim": "Graph repair is required.",
+  "conflicts": [],
+  "audit_consequences": ["missing_gate_named", "next_admissible_action_changed"],
+  "human_authorization": {
+    "granted": true,
+    "by": "author",
+    "scope": "test graph failure"
+  }
+}

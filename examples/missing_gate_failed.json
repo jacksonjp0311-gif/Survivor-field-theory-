@@ -1,0 +1,42 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "missing-gate-failed",
+  "mode": "full_audit",
+  "intended_action": "release",
+  "raw_field": "Release candidate missing execution evidence.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "A release requires test execution evidence.",
+      "authority": "specification",
+      "claim_level": "reproducible",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "The artifact cannot release until tests are run.",
+  "residual_layers": ["Tests have not been executed."],
+  "missing_gates": [
+    {
+      "gate_id": "G1",
+      "gate_type": "test_execution",
+      "description": "Release requires passing test output.",
+      "blocks_claim_level": "domain_validated",
+      "blocks_actions": ["release"],
+      "required_evidence": "Test run report",
+      "owner": "implementer",
+      "next_step": "Run the test suite"
+    }
+  ],
+  "bounded_claim": "Release is blocked pending test execution.",
+  "graph": {
+    "nodes": ["C1"],
+    "edges": []
+  },
+  "conflicts": [],
+  "audit_consequences": ["missing_gate_named", "next_admissible_action_changed"],
+  "human_authorization": {
+    "granted": true,
+    "by": "author",
+    "scope": "test missing gate"
+  }
+}

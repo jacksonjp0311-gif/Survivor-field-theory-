@@ -1,0 +1,69 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "full-pass",
+  "mode": "full_audit",
+  "intended_action": "publish",
+  "raw_field": "Reference validator release candidate for bounded public explanation.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "The validator can block structurally invalid artifacts under declared rules.",
+      "authority": "implemented_tested_artifact",
+      "claim_level": "reproducible",
+      "load_bearing": true
+    },
+    {
+      "id": "C2",
+      "statement": "The validator cannot certify truth, security, or production readiness.",
+      "authority": "non_claim_lock",
+      "claim_level": "residual_stratified",
+      "load_bearing": true
+    },
+    {
+      "id": "C3",
+      "statement": "Public explanation must remain bounded to runtime guard behavior.",
+      "authority": "specification",
+      "claim_level": "residual_stratified",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "The artifact supports bounded public explanation of guard behavior.",
+  "residual_layers": [
+    "No external security audit has been performed.",
+    "Domain validation is limited to bundled examples and tests."
+  ],
+  "missing_gates": [
+    {
+      "gate_id": "G1",
+      "gate_type": "security_review",
+      "description": "Security review is required before security claims.",
+      "blocks_claim_level": "domain_validated",
+      "blocks_actions": ["mark_canonical", "autonomous_action"],
+      "required_evidence": "Security review report",
+      "owner": "reviewer",
+      "next_step": "Request security review"
+    }
+  ],
+  "bounded_claim": "The validator blocks invalid propagation for declared SFT v1.4 artifacts.",
+  "graph": {
+    "nodes": ["C1", "C2", "C3"],
+    "edges": [
+      { "from": "C1", "to": "C2", "type": "bounded_by" },
+      { "from": "C3", "to": "C2", "type": "bounded_by" }
+    ]
+  },
+  "conflicts": [],
+  "audit_consequences": [
+    "claim_boundary_moved",
+    "dependency_exposed",
+    "residual_layer_identified",
+    "missing_gate_named",
+    "overclaim_blocked",
+    "next_admissible_action_changed"
+  ],
+  "human_authorization": {
+    "granted": true,
+    "by": "James Paul Jackson",
+    "scope": "publish bounded public explanation"
+  }
+}

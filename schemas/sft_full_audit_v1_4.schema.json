@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/sft_full_audit_v1_4.schema.json",
+  "title": "SFT v1.4 Full Audit Artifact",
+  "allOf": [
+    { "$ref": "sft_artifact_v1_4.schema.json" },
+    {
+      "type": "object",
+      "required": ["graph", "conflicts"],
+      "properties": {
+        "mode": { "const": "full_audit" }
+      }
+    }
+  ]
+}

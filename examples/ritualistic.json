@@ -1,0 +1,21 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "ritualistic",
+  "mode": "lite",
+  "intended_action": "draft",
+  "raw_field": "Template-filled artifact with no consequence.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "The artifact repeats generic validation language without analytical movement.",
+      "authority": "generic",
+      "claim_level": "exploratory",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "Nothing changed.",
+  "residual_layers": [],
+  "missing_gates": [],
+  "bounded_claim": "This is valid.",
+  "audit_consequences": []
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/sft_validation_report_v1_4.schema.json",
+  "title": "SFT v1.4 Validation Report",
+  "type": "object",
+  "required": [
+    "schema",
+    "artifact_id",
+    "timestamp",
+    "validator_version",
+    "mode",
+    "intended_action",
+    "schema_pass",
+    "status",
+    "claim_ceiling",
+    "permitted_actions",
+    "blocked_actions",
+    "next_admissible_action",
+    "non_claim_lock",
+    "report_hash"
+  ],
+  "properties": {
+    "schema": { "const": "SFT-v1.4-validation-report" },
+    "status": {
+      "enum": [
+        "pass",
+        "pass_lite",
+        "downgrade",
+        "needs_full_audit",
+        "quarantine",
+        "block",
+        "ritualistic",
+        "schema_failed",
+        "graph_failed",
+        "conflict_failed",
+        "missing_gate_failed",
+        "claim_ceiling_failed"
+      ]
+    }
+  }
+}

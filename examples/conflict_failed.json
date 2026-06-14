@@ -1,0 +1,49 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "conflict-failed",
+  "mode": "full_audit",
+  "intended_action": "publish",
+  "raw_field": "Full Audit artifact with unresolved load-bearing conflict.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "The artifact claims bounded public explanation is supported.",
+      "authority": "specification",
+      "claim_level": "residual_stratified",
+      "load_bearing": true
+    },
+    {
+      "id": "C2",
+      "statement": "The artifact also admits the core evidence is incomplete.",
+      "authority": "missing_gate_report",
+      "claim_level": "exploratory",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "The public explanation cannot proceed until conflict is resolved.",
+  "residual_layers": ["Conflict between evidence scope and intended publication remains open."],
+  "missing_gates": [],
+  "bounded_claim": "Blocked pending conflict resolution.",
+  "graph": {
+    "nodes": ["C1", "C2"],
+    "edges": [{ "from": "C1", "to": "C2", "type": "conflicts_with" }]
+  },
+  "conflicts": [
+    {
+      "id": "K1",
+      "description": "Publication scope exceeds admitted evidence scope.",
+      "status": "open",
+      "load_bearing": true
+    }
+  ],
+  "audit_consequences": [
+    "dependency_exposed",
+    "conflict_quarantined",
+    "next_admissible_action_changed"
+  ],
+  "human_authorization": {
+    "granted": true,
+    "by": "author",
+    "scope": "test conflict"
+  }
+}

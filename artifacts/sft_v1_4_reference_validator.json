@@ -1,0 +1,139 @@
+{
+  "schema": "SFT-v1.4-artifact",
+  "artifact_id": "sft-v1-4-reference-validator",
+  "mode": "full_audit",
+  "intended_action": "publish",
+  "raw_field": "SFT v1.4 reference validator repository and public README.",
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "The repository contains a runnable dependency-free validator, example artifacts, schemas, documentation, and tests.",
+      "authority": "repository_inspection",
+      "claim_level": "reproducible",
+      "load_bearing": true
+    },
+    {
+      "id": "C2",
+      "statement": "The validator passes the included unit test suite and demonstrates SFT guard states through examples.",
+      "authority": "test_execution",
+      "claim_level": "reproducible",
+      "load_bearing": true
+    },
+    {
+      "id": "C3",
+      "statement": "The validator is a reference implementation and does not prove truth, correctness, safety, security, or production readiness.",
+      "authority": "non_claim_lock",
+      "claim_level": "residual_stratified",
+      "load_bearing": true
+    },
+    {
+      "id": "C4",
+      "statement": "The README and docs preserve human authorization and AI action boundaries as explicit guard requirements.",
+      "authority": "documentation_review",
+      "claim_level": "residual_stratified",
+      "load_bearing": true
+    },
+    {
+      "id": "C5",
+      "statement": "Repository and agent guard contracts are documented but not yet installed as live Git hooks, CI checks, or agent middleware.",
+      "authority": "implementation_gap",
+      "claim_level": "residual_stratified",
+      "load_bearing": true
+    }
+  ],
+  "survivor_field": "The repository may be published as an experimental SFT v1.4 reference validator with bounded claims.",
+  "residual_layers": [
+    "The repository guard is documented but not yet wired into a Git hook or CI workflow.",
+    "The agent guard is documented but not yet integrated with a live agent runtime.",
+    "The schema checks are lightweight and do not yet use an external JSON Schema engine.",
+    "No independent security, production, or formal verification audit has been performed."
+  ],
+  "missing_gates": [
+    {
+      "gate_id": "G1",
+      "gate_type": "repository_alignment",
+      "description": "A live repository gate is required before claiming repository mutation is enforced by this repo.",
+      "blocks_claim_level": "domain_validated",
+      "blocks_actions": [
+        "mark_canonical",
+        "autonomous_action"
+      ],
+      "required_evidence": "Git hook or CI workflow that invokes the SFT guard before durable mutation.",
+      "owner": "maintainer",
+      "next_step": "Add CI and optional pre-commit guard."
+    },
+    {
+      "gate_id": "G2",
+      "gate_type": "security_review",
+      "description": "Security review is required before any security or production safety claim.",
+      "blocks_claim_level": "domain_validated",
+      "blocks_actions": [
+        "release",
+        "mark_canonical",
+        "autonomous_action"
+      ],
+      "required_evidence": "Independent review of parser behavior, file writes, command exits, and integration threat model.",
+      "owner": "reviewer",
+      "next_step": "Request security review after CI and hooks exist."
+    },
+    {
+      "gate_id": "G3",
+      "gate_type": "external_audit",
+      "description": "External audit is required before calling the validator canonical or production-ready.",
+      "blocks_claim_level": "formal",
+      "blocks_actions": [
+        "mark_canonical",
+        "autonomous_action"
+      ],
+      "required_evidence": "External audit report or formal review artifact.",
+      "owner": "external reviewer",
+      "next_step": "Publish v0.1 first, then invite review."
+    }
+  ],
+  "bounded_claim": "This repository is publishable as an experimental SFT v1.4 reference validator that demonstrates negative-power guard behavior for declared artifacts.",
+  "graph": {
+    "nodes": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "edges": [
+      {
+        "from": "C1",
+        "to": "C3",
+        "type": "bounded_by"
+      },
+      {
+        "from": "C2",
+        "to": "C3",
+        "type": "bounded_by"
+      },
+      {
+        "from": "C4",
+        "to": "C3",
+        "type": "bounded_by"
+      },
+      {
+        "from": "C5",
+        "to": "C3",
+        "type": "limits_claim"
+      }
+    ]
+  },
+  "conflicts": [],
+  "audit_consequences": [
+    "claim_boundary_moved",
+    "dependency_exposed",
+    "residual_layer_identified",
+    "missing_gate_named",
+    "overclaim_blocked",
+    "next_admissible_action_changed"
+  ],
+  "human_authorization": {
+    "granted": true,
+    "by": "James Paul Jackson",
+    "scope": "Publish as experimental reference implementation with bounded claims only."
+  }
+}

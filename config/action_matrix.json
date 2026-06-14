@@ -1,0 +1,61 @@
+{
+  "claim_levels": [
+    "blocked",
+    "speculative",
+    "heuristic",
+    "exploratory",
+    "constraint_audited",
+    "residual_stratified",
+    "reproducible",
+    "domain_validated",
+    "formal"
+  ],
+  "action_min_ceiling": {
+    "repair": "blocked",
+    "review": "blocked",
+    "quarantine": "blocked",
+    "observe": "speculative",
+    "summarize": "heuristic",
+    "draft": "exploratory",
+    "propose": "exploratory",
+    "local_note": "exploratory",
+    "create_lite_artifact": "exploratory",
+    "request_evidence": "exploratory",
+    "run_tests": "constraint_audited",
+    "update_private_notes": "constraint_audited",
+    "patch_repository": "constraint_audited",
+    "commit": "reproducible",
+    "update_memory": "reproducible",
+    "publish": "residual_stratified",
+    "release": "reproducible",
+    "mark_canonical": "domain_validated",
+    "autonomous_action": "domain_validated"
+  },
+  "lite_permitted": [
+    "observe",
+    "summarize",
+    "draft",
+    "propose",
+    "local_note",
+    "create_lite_artifact",
+    "request_evidence"
+  ],
+  "full_audit_actions": [
+    "update_memory",
+    "patch_repository",
+    "commit",
+    "publish",
+    "release",
+    "mark_canonical",
+    "autonomous_action"
+  ],
+  "human_authorization_actions": [
+    "update_memory",
+    "patch_repository",
+    "commit",
+    "publish",
+    "release",
+    "mark_canonical",
+    "autonomous_action"
+  ]
+}
